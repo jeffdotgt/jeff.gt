@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+    export async function getStaticPaths() {
+    
+        async function fetchProjects() {
+            const res = await fetch('http://localhost/cdn/api/v1/projects');
+            const json = await res.json();
+            return json.data || [];
+        }
+
+        const projects = await fetchProjects();
+
+        return projects.map((project: any) => ({
+            params: { slug: project.slug }
+        }));
+
+    }
+
+    const { slug } = Astro.params;
+
+    async function fetchProjects() {
+        const res = await fetch('http://localhost/cdn/api/v1/projects');
+        const json = await res.json();
+        return json.data || [];
+    }
+
+    const projects = await fetchProjects();
+    const project = projects.find((p: any) => p.slug === slug);
+
+    if (!project) {
+        throw new Error("Proyecto no encontrado");
+    }
+
+---
+
+<BaseLayout title={`${project.title} | Proyecto | Jefferson Bol`}>
+
+    <div class="pb-3 top1">
+	    <h1 class="title title--h1 title__separate">{project.title}</h1>
+	</div>
+
+    <button class="btn-back" onclick="history.back()" aria-label="Volver al Portfolio"><i class="feathericon-arrow-left"></i>Volver al Portfolio</button>
+
+    <header class="header-project">
+        <h1 class="title title--h1">{project.title}</h1>
+		<div class="header-project__image-wrap">
+		    <img 
+            transition:name={ `${project.id}-image` }
+            class="cover lazyload" 
+            src={
+    			project.cover
+      			? `/images/projects/${project.slug}/${project.cover.split('/').pop()}`
+      			: '/images/280x204.jpg'
+  			}
+            alt=""/>
+		</div>
+	</header>
+
+    <div set:html={project.content} />
+
+    {Array.isArray( project.gallery ) && project.gallery.length > 0 && (
+        <div id="my-gallery" class="gallery">
+            {project.gallery.map((image: any) => (
+                    <a 
+                    href={
+                        image.full
+                        ? `/images/projects/${project.slug}/${image.full.split('/').pop()}`
+                        : '/images/280x204.jpg'
+                    }
+                    data-pswp-width={image.width}
+                    data-pswp-height={image.height}
+                    target="_blank"
+                    >
+                    <img
+                    src={
+                        image.full
+                        ? `/images/projects/${project.slug}/${image.full.split('/').pop()}`
+                        : '/images/280x204.jpg'
+                    }
+                    alt="Imagen del proyecto" 
+                    loading="lazy"/>
+                </a>
+            ))}
+        </div>
+    )}
+
+</BaseLayout>

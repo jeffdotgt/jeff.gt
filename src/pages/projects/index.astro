@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import 'photoswipe/style.css';
+
+const currentPath = new URL(Astro.request.url).pathname;
+const res = await fetch( 'http://localhost/cdn/api/v1/projects' );
+const json = await res.json();
+const projects: any[] = json.data || [];
+---
+
+<BaseLayout title="Proyectos | Jefferson Bol" currentPath={currentPath}>
+
+    <div class="pb-3">
+	    <h1 class="title title--h1 title__separate">Proyectos</h1>
+	</div>
+
+    <div class="gallery-grid js-masonry js-filter-container">
+
+		{projects.map((p) => (
+			<div class="gallery-grid__item category-design">
+				<a href={`/projects/${p.slug}`}>
+					<div class="gallery-grid__image-wrap">
+                    	<img
+							transition:name={ `${p.id}-image` }
+							class="gallery-grid__image cover lazyload" 
+							src={
+    							p.thumbnail
+      							? `/images/projects/${p.slug}/${p.thumbnail.split('/').pop()}`
+      							: '/images/280x204.jpg'
+  							}
+							alt={`${p.title} | Proyecto`} 
+							loading="lazy"/>
+			    	</div>
+					<div class="gallery-grid__caption">
+						<h3 class="title gallery-grid__title">{p.title}</h3>
+					</div>
+				</a>
+			</div>
+		))}
+
+    </div>
+
+</BaseLayout>

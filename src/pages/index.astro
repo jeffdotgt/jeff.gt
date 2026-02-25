@@ -1,16 +1,52 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Slider from '../components/TestimonialSlider.astro';
+const currentPath = new URL(Astro.request.url).pathname;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Jefferson Bol | Programador Web Full Stack en Guatemala" currentPath={currentPath}>
+
+	<div class="pb-0 pb-sm-2">
+	    <h1 class="title title--h1 title__separate">Sobre Mi</h1>
+		<p>Soy desarrollador web full stack con pasión por crear experiencias digitales funcionales y atractivas. Diseño interfaces, maqueto con precisión y programo tanto en el frontend como en el backend. Disfruto transformar ideas en sitios y aplicaciones que realmente funcionen para las personas.</p>
+		<p>Más allá del código, me gustan los videojuegos, descubrir nuevas historias a través de la lectura y seguir aprendiendo constantemente. Me gusta trabajar en proyectos que representen un reto, donde pueda aportar tanto mi lado técnico como creativo.</p>
+	</div>
+
+	<h2 class="title title--h2 mt-3">Que hago?</h2>
+	<div class="row">
+
+		<div class="col-12 col-lg-6">
+			<div class="case-item box box--s2 box-inner">
+				<i class="case-item__icon feathericon-layout"></i>
+				<div>
+				    <h3 class="title title--h3">Diseño Web</h3>
+					<p class="case-item__caption">Creo interfaces modernas, funcionales y centradas en el usuario. Cuido cada detalle visual para lograr sitios que no solo se vean bien, sino que también comuniquen y conviertan.</p>
+				</div>	
+			</div>
+		</div>
+								
+		<div class="col-12 col-lg-6">
+		    <div class="case-item box box--s2 box-inner">
+				<i class="case-item__icon feathericon-code"></i>
+				<div>
+				    <h3 class="title title--h3">Desarrollo Web</h3>
+					<p class="case-item__caption">Desarrollo sitios y aplicaciones web desde cero, integrando frontend y backend para lograr soluciones completas, rápidas y escalables. Siempre enfocado en buen rendimiento y mantenimiento limpio del código.</p>
+				</div>
+			</div>
+		</div>
+								
+		<div class="col-12 col-lg-12">
+			<div class="case-item box box--s2 box-inner">
+			    <i class="case-item__icon feathericon-smartphone"></i>
+				<div>
+			        <h3 class="title title--h3">Aplicaciones Móviles</h3>
+				    <p class="case-item__caption">Desarrollo aplicaciones móviles intuitivas y eficientes, centradas en una experiencia fluida y funcional en cualquier dispositivo. Combino diseño y código para llevar ideas a la palma de la mano.</p>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+	<Slider />
+
+</BaseLayout>

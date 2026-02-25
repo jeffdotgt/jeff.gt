@@ -1,0 +1,42 @@
+{
+  "name": "Jefferson Bol | Full Stack Developer",
+  "short_name": "Jefferson Bol",
+  "start_url": "/",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "mstile-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#1e1e1f",
+  "background_color": "#1e1e1f",
+  "display": "standalone",
+  "screenshots": [
+    {
+      "src": "screen1-wide.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpg",
+      "form_factor": "wide"
+    },
+    {
+      "src": "screen1-handheld.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpg"
+    }
+  ]
+}

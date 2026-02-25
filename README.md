@@ -1,33 +1,90 @@
-# Astro Starter Kit: Minimal
+# jeff.gt — Frontend
 
-```sh
-npm create astro@latest -- --template minimal
+Frontend de **jeff.gt**, construido con Astro.
+
+Este proyecto contiene toda la estructura visual del sitio: layouts, páginas, componentes reutilizables, scripts de interacción y estilos globales.
+
+---
+
+## 📁 Estructura del Proyecto
+
+```bash
+src/
+│
+├── components/
+│   ├── Aside
+│   ├── Menu
+│   ├── TestimonialsSlider
+│   └── ...
+│
+├── layouts/
+│   ├── BaseLayout.astro
+│   └── EmptyLayout.astro
+│
+├── pages/
+│   ├── 404.astro
+│   ├── index.astro
+│   ├── resume.astro
+│   └── projects/
+│
+├── scripts/
+│   ├── contact-button.js
+│   ├── main.js
+│   ├── photoswipe.js
+│   └── swiper.js
+│
+└── styles/
+    └── (global styles, variables, utilities, etc.)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+---
 
-## 🚀 Project Structure
+## 🧩 Descripción de Carpetas
 
-Inside of your Astro project, you'll see the following folders and files:
+### `src/components`
+Componentes reutilizables del sitio como:
+- Aside
+- Menu
+- Slider de testimonios
+- Otros bloques UI modulares
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+---
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### `src/layouts`
+Layouts base de la aplicación:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- **BaseLayout** → Layout principal usado en la mayoría de páginas.
 
-Any static assets, like images, can be placed in the `public/` directory.
+---
 
-## 🧞 Commands
+### `src/pages`
+Páginas del sitio:
 
-All commands are run from the root of the project, from a terminal:
+- `index.astro` → Home
+- `resume.astro` → Currículum
+- `404.astro` → Página de error
+- `projects/` → Proyectos individuales
+
+Astro genera automáticamente las rutas basadas en esta estructura.
+
+---
+
+### `src/scripts`
+Scripts personalizados para interacción:
+
+- Botón flotante de contacto
+- `main.js` con lógica general
+- Integración de **PhotoSwipe** para galerías
+- Integración de **Swiper** para sliders
+
+---
+
+### `src/styles`
+Estilos globales, variables, configuración visual y utilidades.
+
+---
+
+## 🚀 Comandos
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
@@ -38,6 +95,31 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+---
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## 🛠️ Tecnologías
+
+- Astro
+- JavaScript
+- Swiper
+- PhotoSwipe
+- CSS personalizado
+
+---
+
+## 📦 Build
+
+El build de producción se genera en:
+
+```
+/dist
+```
+
+Este directorio es el que debe desplegarse en producción.
+
+---
+
+## 👨‍💻 Autor
+
+Jefferson Bol  
+https://jeff.gt

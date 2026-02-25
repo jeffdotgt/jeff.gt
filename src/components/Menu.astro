@@ -1,0 +1,10 @@
+---
+const { currentPath } = Astro.props;
+---
+<div class="nav-container">
+	<ul class="nav">
+        <li class="nav__item"><a class={currentPath === '/' ? 'active' : ''} href="/">Inicio</a></li>
+		<li class="nav__item"><a class={currentPath === '/resume' ? 'active' : ''} href="/resume">Resumen</a></li>
+        <li class="nav__item"><a class={currentPath === '/projects' ? 'active' : ''} href="/projects">Proyectos</a></li>
+    </ul>
+</div>

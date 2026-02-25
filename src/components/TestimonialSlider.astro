@@ -1,0 +1,33 @@
+---
+const res = await fetch( 'http://localhost/cdn/api/v1/testimonials' );
+const json = await res.json();
+const testimonials: any[] = json.data || [];
+---
+<div class="testimonials">
+	
+	<h2 class="title title--h2 mt-3">Testimonios</h2>
+						
+	<div class="swiper swiper-container js-carousel-review">
+        <div class="swiper-wrapper">
+
+			{testimonials.map((t) => (
+				<div class="swiper-slide review-item box box--s2 box-inner js-open-review" data-effect="mfp-zoom-out" >
+					<figure class="box box-avatar box-avatar--not-border">
+						<img 
+						src={
+    						t.image
+      						? `/images/testimonials/${t.image.split('/').pop()}`
+      						: '/images/280x204.jpg'
+  						}
+						alt={t.title} 
+						loading="lazy"/>
+					</figure>
+					<h3 class="title title--h3">{t.title}</h3>
+					<p class="review-item__caption">{t.content}</p>
+				</div>
+			))}
+
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div> 

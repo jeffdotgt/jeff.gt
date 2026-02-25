@@ -1,0 +1,178 @@
+---
+import 'bootstrap/dist/css/bootstrap.min.css';
+import "../styles/style.css";
+import 'photoswipe/style.css';
+
+import { ClientRouter } from "astro:transitions";
+import Menu from '../components/Menu.astro';
+
+const { title, currentPath } = Astro.props;
+const page_url = new URL(Astro.request.url).toString();
+const page_description = 'Desarrollador full stack con experiencia en apps web modernas, backend y sistemas autoadministrables.';
+
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content={page_description} />
+    <meta name="author" content="Jefferson Bol" />
+    <meta name="generator" content={Astro.generator}/>
+    <link rel="shortcut icon" href="/favicons/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicons/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicons/android-chrome-512x512.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/favicons/manifest.json">
+    <link rel="mask-icon" href="/favicons/favicon.svg" color="#c49f3b">
+    <meta name="msapplication-TileColor" content="#c49f3b">
+    <meta name="msapplication-TileImage" content="/favicons/mstile-144x144.png">
+    <meta name="theme-color" content="#1e1e1f">
+    <meta property="og:title" content={title}>
+    <meta property="og:site_name" content="Jefferson Bol | Full Stack Developer">
+    <meta property="og:description" content={page_description}>
+    <meta property="og:image" content="https://jeff.gt/images/17543436697997.jpg">
+    <meta property="og:url" content={page_url} />
+    <meta property="og:type" content="website">
+    <meta property="og:logo" content="https://jeff.gt/favicons/apple-touch-icon.png"/>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={page_description}>
+    <meta name="twitter:image" content="https://jeff.gt/images/17543436697997.jpg">
+    <link rel="canonical" href={page_url} />
+    <ClientRouter />
+    <title>{title}</title>
+</head>
+<body>
+
+    <main class="main">
+	    <div class="container gutter-top gutter-bottom">
+		    <div class="row sticky-parent">
+
+                <div class="col-12 col-md-12 col-xl-12">
+				    <div class="box-outer">
+
+                        <Menu currentPath={currentPath} />
+                        <slot />
+
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </main>
+
+<script>
+
+    import Swiper from 'swiper';
+    import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+
+    import PhotoSwipeLightbox from 'photoswipe/lightbox';
+
+    let swiperInstance: any;
+    let lightbox: any;
+
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js');
+    }
+    
+    function initSwiper() {
+
+        if (swiperInstance) {
+            swiperInstance.destroy(true, true);
+        }
+
+        swiperInstance = new Swiper('.swiper', {
+            modules: [Navigation, Pagination, Autoplay],
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            slidesPerView: 2,
+            slidesPerGroup: 1,
+            spaceBetween: 20,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+        });
+
+    }
+
+    function initPhotoSwipe() {
+
+        if (lightbox) {
+            lightbox.destroy();
+            lightbox = null;
+        }
+
+        lightbox = new PhotoSwipeLightbox({
+            gallery: '#my-gallery',
+            children: 'a',
+            pswpModule: () => import('photoswipe')
+        });
+
+        lightbox.init();
+
+    }
+
+    function initButton() {
+
+        const btn = document.querySelector('.js-btn-toggle');
+        const info = document.querySelector('.sidebar__additional-info');
+
+        if (btn && info) {
+            btn.addEventListener('click', () => {
+                info.classList.toggle('show-info');
+            });
+        }
+
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initSwiper();
+        initPhotoSwipe();
+        initButton();
+    });
+
+    document.addEventListener('astro:after-swap', () => {
+        initSwiper();
+        initPhotoSwipe();
+        initButton();
+    });
+
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jefferson Bol",
+    "jobTitle": "Programador Web Full Stack en Guatemala",
+    "url": "https://jeff.gt",
+    "email": "mailto:contact@jeff.gt",
+    "telephone": "+50248103548",
+    "birthDate": "2001-01-01",
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Guatemala",
+        "addressRegion": "Guatemala",
+        "addressCountry": "GT"
+    },
+    "sameAs": [
+        "https://www.linkedin.com/in/jefferzon-lopez-b7a7501a5/"
+    ]
+}
+</script>
+</body>
+</html>

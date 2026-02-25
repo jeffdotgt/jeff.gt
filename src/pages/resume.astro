@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const currentPath = new URL(Astro.request.url).pathname;
+---
+<BaseLayout title="Resumen | Jefferson Bol" currentPath={currentPath}>
+
+    <div class="pb-3">
+	    <h1 class="title title--h1 title__separate">Resumen</h1>
+	</div>
+
+    <h2 class="title title--h2">
+        <span class="box box--s2 icon-box">
+            <i class="font-icon feathericon-book-open"></i>
+        </span>Educación
+    </h2>
+
+    <div class="timeline">
+
+        <article class="timeline__item">
+			<h5 class="title title--h4 timeline__title">Computación con Orientación Comercial | Centro Educativo Demosoft</h5>
+			<span class="timeline__period">2016 — 2018</span>
+			<p class="timeline__description">Cursé la carrera de Computación con Orientación Comercial a nivel diversificado, donde adquirí conocimientos sólidos en tecnologías de la información aplicadas al ámbito empresarial. Durante mi formación desarrollé habilidades en programación, gestión de datos y soluciones tecnológicas orientadas a mejorar procesos comerciales y administrativos. Esta base educativa me ha permitido combinar mis competencias técnicas con un enfoque práctico para resolver retos en entornos corporativos.</p>
+		</article>
+
+    </div>
+
+    <h2 class="title title--h2">
+        <span class="box box--s2 icon-box">
+            <i class="font-icon feathericon-briefcase"></i>
+        </span>Experiencia
+    </h2>
+
+    <div class="timeline">
+
+        <article class="timeline__item">
+			<h5 class="title title--h4 timeline__title">Web Developer | Space Business</h5>
+			<span class="timeline__period">2019 — 2020</span>
+			<p class="timeline__description">Trabajé en Space Business, una pequeña startup dedicada al desarrollo de aplicaciones web innovadoras. Allí participé en la creación y mejora de soluciones digitales, enfocándome en ofrecer experiencias eficientes y adaptadas a las necesidades de los clientes, contribuyendo al crecimiento ágil de la empresa.</p>
+		</article>
+
+        <article class="timeline__item">
+			<h5 class="title title--h4 timeline__title">Full Stack Developer | Façade Interactive</h5>
+			<span class="timeline__period">2021 — Presente</span>
+			<p class="timeline__description">En Façade Interactive trabajo como Full Stack Developer, con un enfoque mayor en backend pero también desarrollando frontend. Me encargo de integrar APIs, construir funcionalidades robustas y brindar soporte técnico para garantizar el buen funcionamiento de las aplicaciones. Mi rol contribuyó a crear soluciones digitales eficientes y adaptadas a las necesidades del cliente.</p>
+		</article>
+
+    </div>
+
+    <h2 class="title title--h2 mt-3">Habilidades</h2>
+	<div class="box box--s2 box-inner mb-0">
+
+        <div class="progress">
+			<div class="progress-text"><span>Diseño Web</span> 80%</div>
+            <div class="progress-bar"><span role="progressbar" aria-valuenow="80" aria-valuemin="80" aria-valuemax="100" style="width: 80%; z-index: 2;"></span></div>
+        </div>
+
+        <div class="progress">
+			<div class="progress-text"><span>PHP + WordPress Core</span> 100%</div>
+            <div class="progress-bar"><span role="progressbar" aria-valuenow="100" aria-valuemin="100" aria-valuemax="100" style="width: 100%; z-index: 2;"></span></div>
+        </div>
+
+        <div class="progress">
+			<div class="progress-text"><span>Javascript</span> 75%</div>
+            <div class="progress-bar"><span role="progressbar" aria-valuenow="75" aria-valuemin="75" aria-valuemax="75" style="width: 75%; z-index: 2;"></span></div>
+        </div>
+
+        <div class="progress">
+			<div class="progress-text"><span>Node JS</span> 75%</div>
+            <div class="progress-bar"><span role="progressbar" aria-valuenow="75" aria-valuemin="75" aria-valuemax="75" style="width: 75%; z-index: 2;"></span></div>
+        </div>
+
+        <div class="progress">
+			<div class="progress-text"><span>React</span> 75%</div>
+            <div class="progress-bar"><span role="progressbar" aria-valuenow="75" aria-valuemin="75" aria-valuemax="75" style="width: 75%; z-index: 2;"></span></div>
+        </div>
+
+	</div>
+
+</BaseLayout>
